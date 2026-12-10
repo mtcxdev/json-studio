@@ -1,2 +1,32 @@
-# json-studio
-Planned: A browser-based JSON formatter, validator, converter and diff tool.
+# JSON Studio
+
+A privacy-first browser toolkit for working with JSON, YAML and CSV. No backend, account or analytics.
+
+**Status:** initial implementation under review. No live deployment yet.
+
+## Development
+
+```sh
+npm install
+npm test
+npm run dev
+npm run build
+```
+
+The static output is in `dist/`. After review and merge, select GitHub Actions as the Pages publishing source and run the manual deployment workflow.
+
+## Tools
+
+- Formatter: 2/4-space indentation, minify, recursively sort object keys (integer-like keys follow JavaScript enumeration order).
+- Tree: expand arrays and objects, copy RFC 6901 JSON Pointer paths (the root pointer is an empty string).
+- Compare: added, removed and modified values, with paths. Arrays compare by index, not move detection. Up to 500 changes are shown/exported; counts cover all differences. Value previews truncate long content; exported changes retain complete values.
+- Convert: JSON ↔ YAML and JSON ↔ CSV. CSV import preserves strings; export requires a non-empty array of objects, serializes nested cells as JSON text, treats null/missing as empty and prefixes formula-like cells for spreadsheet safety. Conversions are not lossless round trips. YAML aliases, custom tags and non-string keys are unsupported.
+- Validate: JSON syntax and optional local draft-07 JSON Schema through Ajv. No remote schema resolution or format checking. Strict schema compilation is enabled; not every dialect or extension is supported.
+
+## Limits and privacy
+
+Data is not uploaded or persisted. Only theme and indentation are saved. Inputs are limited to 512 Ki UTF-16 code units, 20,000 nodes and depth 64. Outputs from formatting/conversion are capped at 2 Mi code units. The worker is terminated after five seconds, including schema processing; use trusted schemas and smaller inputs. File imports have a size cap. No content is executed as user code; Ajv compiles schemas internally. Native JSON parsing uses JavaScript number precision, rejects non-finite/unsafe integer results, rounds other decimals and uses the last value for duplicate object keys. Do not use it for lossless financial or cryptographic data. CSV formula escaping reduces common spreadsheet injection risk but does not guarantee safety in every spreadsheet.
+
+The pure JSON core is tested with Node's built-in runner. Full browser, build, YAML/CSV integration and schema validation verification are pending before release.
+
+MIT licensed.

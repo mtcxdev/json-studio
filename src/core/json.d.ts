@@ -1,0 +1,13 @@
+export type Json = null | boolean | number | string | Json[] | {[key:string]:Json};
+export type Stats = {nodes:number;keys:number;depth:number;type:string};
+export type Change = {kind:'added'|'removed'|'modified';path:string;before?:Json;after?:Json};
+export const MAX_INPUT:number,MAX_DEPTH:number,MAX_NODES:number;
+export function assertInput(text:string):void;
+export function inspect(value:unknown):Stats;
+export function parseJson(text:string):Json;
+export function sorted(value:Json):Json;
+export function formatJson(value:Json,indent?:number,sort?:boolean):string;
+export function pointer(path:string,key:string|number):string;
+export function compare(left:Json,right:Json,limit?:number):{changes:Change[];total:number};
+export function recordsFromCsvRows(rows:string[][]):Json[];
+export function csvRowsFromRecords(value:Json):string[][];
