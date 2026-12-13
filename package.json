@@ -1,0 +1,27 @@
+{
+  "name": "json-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "ajv": "^8.17.1",
+    "yaml": "^2.8.1",
+    "papaparse": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@types/papaparse": "^5.3.16",
+    "typescript": "5.8.3",
+    "vite": "^6.4.1"
+  }
+}
