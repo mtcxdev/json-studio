@@ -2,7 +2,26 @@
 
 A privacy-first browser toolkit for working with JSON, YAML and CSV. No backend, account or analytics.
 
-**Status:** initial implementation under review. No live deployment yet.
+**Status:** source implementation on main; registry or binary release not implied.
+
+## Architecture
+
+**Runtime:** Static React + TypeScript browser app.
+
+`src/App.tsx` owns UI state; `src/core/json.js` and `operations.ts` implement transformations, and `src/worker.ts` isolates processing. Vite builds static files into dist/. No server-side data processing.
+
+## Capabilities
+
+Format and inspect JSON, compare documents, convert YAML/CSV, validate schemas and export results locally.
+
+## Get started
+
+```sh
+git clone https://github.com/mtcxdev/json-studio.git
+cd json-studio
+npm install
+npm run dev
+```
 
 ## Development
 
@@ -27,6 +46,10 @@ The static output is in `dist/`. After review and merge, select GitHub Actions a
 
 Data is not uploaded or persisted. Only theme and indentation are saved. Inputs are limited to 512 Ki UTF-16 code units, 20,000 nodes and depth 64. Outputs from formatting/conversion are capped at 2 Mi code units. The worker is terminated after five seconds, including schema processing; use trusted schemas and smaller inputs. File imports have a size cap. No content is executed as user code; Ajv compiles schemas internally. Native JSON parsing uses JavaScript number precision, rejects non-finite/unsafe integer results, rounds other decimals and uses the last value for duplicate object keys. Do not use it for lossless financial or cryptographic data. CSV formula escaping reduces common spreadsheet injection risk but does not guarantee safety in every spreadsheet.
 
-The pure JSON core is tested with Node's built-in runner. Full browser, build, YAML/CSV integration and schema validation verification are pending before release.
+The pure JSON core is tested with Node's built-in runner. Hosted test and build CI has passed; full browser and broader integration verification remain release gates.
 
 MIT licensed.
+
+## Support development
+
+This project is MIT licensed. All implemented functionality is available without a donation, paid tier or license check. If it helps you, consider [sponsoring mtcxdev on GitHub](https://github.com/sponsors/mtcxdev) to support maintenance, documentation and future improvements. Sponsorship is entirely optional.

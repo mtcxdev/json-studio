@@ -84,6 +84,6 @@ export default function App(){
     {mode==='compare'&&result?.changes&&<section className="panel result-panel"><div className="heading"><h2>Structural differences</h2><button className="tiny" onClick={()=>download(JSON.stringify({total:result.total,changes:result.changes},null,2),'json')}>Export shown changes</button></div><Diff changes={result.changes} total={result.total??0}/></section>}
     {mode==='validate'&&result?.messages&&<section className="panel result-panel"><h2>{result.valid?'Validation passed':'Validation errors'}</h2><ul className="messages">{result.messages.map((m,i)=><li key={i}>{m}</li>)}</ul></section>}
     <p className="limits muted small">Local processing · 512 Ki-character input limit · standard JavaScript number precision · no data persistence.</p>
-    </main><footer><span>MIT · Open-source developer utility</span><span>No accounts. No uploads. No tracking.</span></footer>
+    </main><footer><span>MIT · Open-source developer utility · <a href="https://github.com/sponsors/mtcxdev" target="_blank" rel="noopener noreferrer">Sponsor (optional)</a></span><span>No accounts. No uploads. No tracking.</span></footer>
   </div>;
 }
