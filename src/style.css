@@ -68,3 +68,15 @@ footer a{display:flex;align-items:center;gap:4px}
  footer{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Neutral page, gradient surfaces: no background image or page-wide tint. */
+:root{background:#080808;--page:#080808;--card-gradient:radial-gradient(ellipse at 8% 0%,rgba(62,111,153,.22),transparent 64%),linear-gradient(145deg,#151b25,#101218 68%,#151821);--soft:rgba(4,6,10,.58);--surface:rgba(225,237,255,.055)}
+:root[data-theme=light]{background:#fafafa;--page:#fafafa;--card-gradient:radial-gradient(ellipse at 5% 0%,rgba(174,210,241,.42),transparent 66%),linear-gradient(145deg,#f5f8fc,#fff 70%,#edf1f9);--soft:rgba(255,255,255,.65)}
+body,:root[data-theme=light] body{background:var(--page);background-attachment:scroll}
+.panel{background:var(--card-gradient);backdrop-filter:none}
+.shell>header{justify-content:center;align-items:center;padding:14px 0 16px;flex:none}
+.header-actions{justify-content:center;flex-wrap:wrap}
+@media(max-width:760px){.shell>header{padding:12px 0 14px}}
+
+.tabs{align-self:center}
+@media(max-width:760px){.tabs{align-self:stretch}}

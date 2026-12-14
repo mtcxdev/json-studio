@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {Braces, Github, Heart, Sun, Moon, Code2, ArrowUpRight, LockKeyhole, AlignLeft, ListTree, GitCompare, ArrowLeftRight, ShieldCheck, Upload, Trash2, Copy, Download, ChevronDown, ChevronRight} from 'lucide-react';
+import {Github, Heart, Sun, Moon, ArrowUpRight, AlignLeft, ListTree, GitCompare, ArrowLeftRight, ShieldCheck, Upload, Trash2, Copy, Download, ChevronDown, ChevronRight} from 'lucide-react';
 import '@fontsource-variable/roboto-condensed';
 import {MAX_INPUT,pointer,type Json,type Change} from './core/json.js';
 import type {Mode,Conversion,Request,Result} from './core/operations';
@@ -63,8 +63,8 @@ export default function App(){
   const sourceLabel=mode==='convert'&&conversion==='yaml-json'?'YAML input':mode==='convert'&&conversion==='csv-json'?'CSV input':'JSON input';
   const output=result?.output;
   return <div className="shell">
-    <header><a className="brand" href="./"><Braces className="brand-mark" size={22}/> JSON Studio</a><div className="header-actions"><a className="button related-tool" href="https://display-code.pages.dev/" target="_blank" rel="noopener noreferrer"><Code2/> Display Code <ArrowUpRight size={13}/></a><button className="icon-button" title={theme==='dark'?'Light mode':'Dark mode'} aria-label={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>setTheme(v=>v==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</button><a className="icon-button" href="https://github.com/mtcxdev/json-studio" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository"><Github/></a><a className="button sponsor" href="https://github.com/sponsors/mtcxdev" target="_blank" rel="noopener noreferrer"><Heart/> Sponsor <ArrowUpRight size={13}/></a></div></header>
-    <main><div className="intro"><div><div className="eyebrow"><span className="spark"/> DEVELOPER TOOLKIT</div><h1>Make sense of your data.</h1><p className="muted">Format, inspect and transform JSON in your browser.</p></div><div className="local"><LockKeyhole size={14}/> Private by design</div></div>
+    <header><div className="header-actions"><button className="icon-button" title={theme==='dark'?'Light mode':'Dark mode'} aria-label={theme==='dark'?'Light mode':'Dark mode'} onClick={()=>setTheme(v=>v==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</button><a className="icon-button" href="https://github.com/mtcxdev/json-studio" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository"><Github/></a><a className="button sponsor" href="https://github.com/sponsors/mtcxdev" target="_blank" rel="noopener noreferrer"><Heart/> Sponsor <ArrowUpRight size={13}/></a></div></header>
+    <main>
     <nav className="tabs" aria-label="Tools">{tabs.map(([id,label])=>{const Icon=toolIcons[id];return <button key={id} aria-current={mode===id?'page':undefined} onClick={()=>selectMode(id)}><Icon/> {label}</button>})}</nav>
     <section className="toolbar" aria-label="Tool settings">
       {mode==='format'&&<><label>Indent <select value={indent} onChange={e=>setIndent(Number(e.target.value) as 2|4)} disabled={minify}><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label><label><input type="checkbox" checked={minify} onChange={e=>setMinify(e.target.checked)}/> Minify</label><label><input type="checkbox" checked={sort} onChange={e=>setSort(e.target.checked)}/> Sort keys</label></>}

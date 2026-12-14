@@ -2,7 +2,7 @@
 
 A privacy-first browser toolkit for working with JSON, YAML and CSV. No backend, account or analytics.
 
-**Hosted app:** https://json-studio-1z0.pages.dev/ (Cloudflare Pages). Companion tool: [Display Code](https://display-code.pages.dev/).
+**Hosted app:** https://json-studio-1z0.pages.dev/ (Cloudflare Pages).
 
 ## Architecture
 
