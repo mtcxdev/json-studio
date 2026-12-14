@@ -2,7 +2,7 @@
 
 A privacy-first browser toolkit for working with JSON, YAML and CSV. No backend, account or analytics.
 
-**Status:** source implementation on main; registry or binary release not implied.
+**Hosted app:** https://json-studio.pages.dev/ (Cloudflare Pages). Companion tool: [Display Code](https://display-code.pages.dev/).
 
 ## Architecture
 
@@ -32,7 +32,7 @@ npm run dev
 npm run build
 ```
 
-The static output is in `dist/`. After review and merge, select GitHub Actions as the Pages publishing source and run the manual deployment workflow.
+The static output is in `dist/`. Cloudflare Pages can build `main` with `npm run build` and publish `dist/`. The optional manual GitHub Pages workflow is retained.
 
 ## Tools
 

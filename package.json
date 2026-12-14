@@ -15,7 +15,9 @@
     "react-dom": "19.1.0",
     "ajv": "^8.17.1",
     "yaml": "^2.8.1",
-    "papaparse": "^5.5.3"
+    "papaparse": "^5.5.3",
+    "lucide-react": "0.454.0",
+    "@fontsource-variable/roboto-condensed": "^5.1.0"
   },
   "devDependencies": {
     "@types/react": "19.1.0",
