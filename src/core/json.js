@@ -53,10 +53,16 @@ export function recordsFromCsvRows(rows){
 }
 export function csvRowsFromRecords(value){
   inspect(value);
-  if(!Array.isArray(value)||!value.length||value.some(v=>v===null||typeof v!=="object"||Array.isArray(v)))throw Error("CSV export requires a non-empty array of objects.");
-  const headers=[...new Set(value.flatMap(v=>Object.keys(v)))];
-  if(!headers.length||headers.some(h=>!h.trim()))throw Error("CSV needs non-empty field names.");
-  if(headers.length*value.length>MAX_NODES)throw Error("CSV grid exceeds the size limit.");
-  const rows=value.map(v=>headers.map(k=>{if(!Object.hasOwn(v,k)||v[k]===null)return "";const x=v[k];return typeof x==="object"?JSON.stringify(x):String(x);}));
-  return [headers,...rows];
+  const isRecord=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+  const cell=v=>v===null?"":typeof v==="object"?JSON.stringify(v):String(v);
+  // A single object is one record. Arrays of records use the union of their fields.
+  // Other arrays and scalar roots use one value column; no implicit data is discarded.
+  const records=Array.isArray(value)?value:[value];
+  if(!records.length)return [["value"]];
+  if(!records.every(isRecord))return [["value"],...records.map(v=>[cell(v)])];
+  const headers=[...new Set(records.flatMap(v=>Object.keys(v)))];
+  if(!headers.length)return [["value"],...records.map(v=>[JSON.stringify(v)])];
+  if(headers.some(h=>!h.trim()))throw Error("CSV field names must be non-empty.");
+  if(headers.length*records.length>MAX_NODES)throw Error("CSV grid exceeds the size limit.");
+  return [headers,...records.map(v=>headers.map(k=>Object.hasOwn(v,k)?cell(v[k]):""))];
 }

@@ -4,6 +4,8 @@ import '@fontsource-variable/roboto-condensed';
 import {MAX_INPUT,pointer,type Json,type Change} from './core/json.js';
 import type {Mode,Conversion,Request,Result} from './core/operations';
 const sample=JSON.stringify({status:"success",data:{id:1024,active:true,tags:["api","webhook"]}},null,2);
+const csvSample=JSON.stringify([{id:1024,name:"Ada",active:true},{id:1025,name:"Sam",active:false}],null,2);
+const conversionSamples:Record<Conversion,string>={'json-yaml':sample,'yaml-json':'status: success\ndata:\n  id: 1024\n  active: true','json-csv':csvSample,'csv-json':'id,name,active\n1024,Ada,true\n1025,Sam,false'};
 const sampleB=JSON.stringify({status:"success",data:{id:1025,active:true,tags:["api","events"],verified:true}},null,2);
 const schemaSample=JSON.stringify({type:"object",required:["status","data"],properties:{status:{type:"string"},data:{type:"object"}}},null,2);
 const tabs:[Mode,string][]=[['format','Formatter'],['tree','Tree view'],['compare','Compare'],['convert','Convert'],['validate','Validate']];
@@ -68,14 +70,14 @@ export default function App(){
     <nav className="tabs" aria-label="Tools">{tabs.map(([id,label])=>{const Icon=toolIcons[id];return <button key={id} aria-current={mode===id?'page':undefined} onClick={()=>selectMode(id)}><Icon/> {label}</button>})}</nav>
     <section className="toolbar" aria-label="Tool settings">
       {mode==='format'&&<><label>Indent <select value={indent} onChange={e=>setIndent(Number(e.target.value) as 2|4)} disabled={minify}><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label><label><input type="checkbox" checked={minify} onChange={e=>setMinify(e.target.checked)}/> Minify</label><label><input type="checkbox" checked={sort} onChange={e=>setSort(e.target.checked)}/> Sort keys</label></>}
-      {mode==='convert'&&<><label>Direction <select value={conversion} onChange={e=>setConversion(e.target.value as Conversion)}>{conversions.map(([v,l])=><option value={v} key={v}>{l}</option>)}</select></label><span className="muted small">CSV values are strings; nested values export as JSON text.</span></>}
+      {mode==='convert'&&<><label>Direction <select value={conversion} onChange={e=>setConversion(e.target.value as Conversion)}>{conversions.map(([v,l])=><option value={v} key={v}>{l}</option>)}</select></label><span className="muted small">CSV import preserves strings. Nested JSON values export as JSON text.</span></>}
       {mode==='tree'&&<span className="muted small">Expand nested data and copy JSON Pointer paths.</span>}
       {mode==='compare'&&<span className="muted small">Objects are compared by key; arrays by index.</span>}
       {mode==='validate'&&<><span className="muted small">Optional local JSON Schema (draft-07; no remote refs or format checks).</span><button className="tiny" onClick={()=>setSchema(schemaSample)}>Example schema</button></>}
     </section>
     <div className="workspace"><section className="panel"><div className="heading"><h2>{mode==='compare'?'Before':sourceLabel}</h2><div className="actions"><input ref={fileRef} type="file" hidden accept=".json,.yaml,.yml,.csv,.txt" onChange={e=>{void importFile(e.target.files?.[0],setSource);e.target.value=''}}/><button className="tiny" onClick={()=>fileRef.current?.click()} title="Import file"><Upload/> Import</button><button className="tiny" onClick={()=>setSource('')} title="Clear editor"><Trash2/> Clear</button></div></div>
       <textarea aria-label={sourceLabel} spellCheck={false} maxLength={MAX_INPUT} value={source} onChange={e=>setSource(e.target.value)}/>
-      <div className="meta"><span>{new TextEncoder().encode(source).length.toLocaleString()} bytes</span><span>{source.split('\n').length.toLocaleString()} lines</span><button className="tiny" onClick={()=>setSource(sample)}>Example</button></div>
+      <div className="meta"><span>{new TextEncoder().encode(source).length.toLocaleString()} bytes</span><span>{source.split('\n').length.toLocaleString()} lines</span><button className="tiny" onClick={()=>setSource(mode==='convert'?conversionSamples[conversion]:sample)}>Example</button></div>
     </section><section className="panel"><div className="heading"><h2>{mode==='compare'?'After':mode==='validate'?'JSON Schema (optional)':mode==='tree'?'Data tree':'Output'}</h2><div className="actions">
       {(mode==='compare'||mode==='validate')?<><input ref={secondaryFile} type="file" hidden accept=".json,.txt" onChange={e=>{void importFile(e.target.files?.[0],mode==='compare'?setComparison:setSchema);e.target.value=''}}/><button className="tiny" onClick={()=>secondaryFile.current?.click()} title="Import file"><Upload/> Import</button><button className="tiny" onClick={()=>mode==='compare'?setComparison(''):setSchema('')} title="Clear editor"><Trash2/> Clear</button></>:output!==undefined?<><button className="tiny" onClick={()=>copy(output)} title="Copy output"><Copy/> Copy</button><button className="tiny" onClick={()=>download(output,result?.format??'txt')} title="Download output"><Download/> Export</button></>:null}
       </div></div>

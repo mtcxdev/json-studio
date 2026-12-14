@@ -39,7 +39,7 @@ The static output is in `dist/`. Cloudflare Pages can build `main` with `npm run
 - Formatter: 2/4-space indentation, minify, recursively sort object keys (integer-like keys follow JavaScript enumeration order).
 - Tree: expand arrays and objects, copy RFC 6901 JSON Pointer paths (the root pointer is an empty string).
 - Compare: added, removed and modified values, with paths. Arrays compare by index, not move detection. Up to 500 changes are shown/exported; counts cover all differences. Value previews truncate long content; exported changes retain complete values.
-- Convert: JSON ↔ YAML and JSON ↔ CSV. CSV import preserves strings; export requires a non-empty array of objects, serializes nested cells as JSON text, treats null/missing as empty and prefixes formula-like cells for spreadsheet safety. Conversions are not lossless round trips. YAML aliases, custom tags and non-string keys are unsupported.
+- Convert: JSON ↔ YAML and JSON ↔ CSV. CSV import preserves strings; export supports a single object or array of records (union of fields), and uses a value column for scalars, mixed arrays and primitive arrays; it serializes nested cells as JSON text and treats null/missing as empty and prefixes formula-like cells for spreadsheet safety. Conversions are not lossless round trips. YAML aliases, custom tags and non-string keys are unsupported.
 - Validate: JSON syntax and optional local draft-07 JSON Schema through Ajv. No remote schema resolution or format checking. Strict schema compilation is enabled; not every dialect or extension is supported.
 
 ## Limits and privacy

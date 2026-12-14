@@ -26,3 +26,9 @@ test("CSV missing and nested",()=>eq(csvRowsFromRecords([{a:1,b:{x:true}},{a:2,c
 test("CSV prototype header",()=>{const v=recordsFromCsvRows([["__proto__"],["value"]]);ok(Object.hasOwn(v[0],"__proto__"));});
 test("cyclic rejected",()=>{const v={};v.x=v;throws(()=>inspect(v));});
 test("input limit",()=>throws(()=>assertInput("x".repeat(MAX_INPUT+1))));
+
+test("CSV single object including the default UI example",()=>eq(csvRowsFromRecords({status:"success",data:{id:1024,active:true,tags:["api","webhook"]}}),[["status","data"],["success",'{"id":1024,"active":true,"tags":["api","webhook"]}']]));
+test("CSV primitive and mixed arrays retain all values",()=>{eq(csvRowsFromRecords([1,"two",false,null]),[["value"],["1"],["two"],["false"],[""]]);eq(csvRowsFromRecords([{id:1},2]),[["value"],['{"id":1}'],["2"]]);});
+test("CSV scalar and empty array",()=>{eq(csvRowsFromRecords(true),[["value"],["true"]]);eq(csvRowsFromRecords([]),[["value"]]);eq(csvRowsFromRecords({}),[["value"],["{}"]]);});
+test("CSV nested arrays and wrapper object preserve content",()=>eq(csvRowsFromRecords({data:[{id:1},{id:2}]}),[["data"],['[{"id":1},{"id":2}]']]));
+test("CSV grid limit remains enforced",()=>throws(()=>csvRowsFromRecords(Array.from({length:150},(_,i)=>({["key"+i]:i})))));
