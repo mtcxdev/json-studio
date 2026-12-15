@@ -82,3 +82,9 @@ body,:root[data-theme=light] body{background:var(--page);background-attachment:s
 /* Keep the editor's dense workspace while aligning shared chrome. */
 .panel{border-radius:var(--radius)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:var(--focus)}
+
+/* iOS Safari: remove native inset and inline SVG baseline from icon controls. */
+button.icon-button,a.icon-button{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0;line-height:1;text-align:center}
+.icon-button>svg,button>svg,.button>svg,h2>svg{display:block;flex:none;align-self:center;margin:0}
+.icon-button{min-width:38px;min-height:38px}
+@media(max-width:640px){.header-actions .icon-button{width:33px;height:33px;min-width:33px;min-height:33px}}
